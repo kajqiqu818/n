@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngủ ngon</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+        background-size: 600% 600%;
+        animation: gradientMove 15s ease infinite;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .card {
+        padding: 50px 70px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 0 40px rgba(255,255,255,0.1);
+        text-align: center;
+    }
+
+    .name {
+        font-size: 36px;
+        color: #fff;
+        margin-bottom: 10px;
+        letter-spacing: 3px;
+        text-shadow: 0 0 15px rgba(255,255,255,0.8),
+                     0 0 30px rgba(173,216,230,0.6);
+        animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    .line {
+        width: 60px;
+        height: 2px;
+        background: rgba(255,255,255,0.5);
+        margin: 15px auto;
+        border-radius: 2px;
+    }
+
+    .text {
+        font-size: 22px;
+        color: #ddd;
+        letter-spacing: 1px;
+        animation: fadeIn 3s ease;
+    }
+
+    @keyframes glow {
+        from {
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        to {
+            text-shadow: 0 0 25px rgba(255,255,255,1),
+                         0 0 40px rgba(173,216,230,0.8);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* sao rơi */
+    .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        from {
+            transform: translateY(-10vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="name">Hùng</div>
+    <div class="line"></div>
+    <div class="text">chúc mọi người ngủ ngon 🌙</div>
+</div>
+
+<script>
+    for(let i = 0; i < 60; i++){
+        let star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.animationDuration = (3 + Math.random() * 5) + "s";
+        star.style.opacity = Math.random();
+        document.body.appendChild(star);
+    }
+</script>
+
+</body>
+</html>
